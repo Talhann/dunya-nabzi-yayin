@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#080e19">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dünya Nabzı">
+
+    <title>Dünya Nabzı</title>
+
+    <link rel="stylesheet" href="tasarim.css">
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link
+        href="https://cesium.com/downloads/cesiumjs/releases/1.147/Build/Cesium/Widgets/widgets.css"
+        rel="stylesheet"
+    >
+
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.147/Build/Cesium/Cesium.js"></script>
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="manifest" href="manifest.json">
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <header class="ust-menu">
+        <div class="logo">
+            <span>🌍</span>
+            <div>
+                <h1>DÜNYA NABZI</h1>
+                <p>DÜNYAYI ANLIK TAKİP ET</p>
+            </div>
+        </div>
+
+        <button class="menu-buton">☰</button>
+    </header>
+
+    <main>
+
+        <!-- DÜNYA SAYFASI -->
+        <section id="sayfa-dunya" class="uygulama-sayfasi">
+
+            <section class="harita-baslik">
+                <div>
+                    <h2>Canlı Dünya</h2>
+                    <p>Gezegenimizi uzaydan keşfet</p>
+                </div>
+
+                <span class="canli-durum">
+                    <span class="canli-nokta"></span>
+                    CANLI
+                </span>
+            </section>
+
+            <section id="dunya-kuresi"></section>
+
+            <section class="bilgi-alani">
+                <h3>🌐 Dünya Nabzı</h3>
+                <p>
+                    Dünyanın dört bir yanındaki gelişmeleri
+                    buradan takip edeceksin.
+                </p>
+            </section>
+
+        </section>
+
+
+<!-- DEPREM SAYFASI -->
+<section id="sayfa-deprem" class="uygulama-sayfasi" hidden>
+
+    <div class="deprem-ust">
+        <div>
+            <h2>🌋 Canlı Deprem Takibi</h2>
+            <p>Dünyada meydana gelen son depremler</p>
+        </div>
+
+        <span class="canli-durum">
+            <span class="canli-nokta"></span>
+            CANLI
+        </span>
+    </div>
+
+    <!-- DEPREM İSTATİSTİKLERİ -->
+    <div class="deprem-bilgi">
+
+        <div>
+            <span>Son 24 Saat</span>
+            <strong id="deprem-sayisi">Yükleniyor</strong>
+        </div>
+
+        <div>
+            <span>En Büyük Deprem</span>
+            <strong id="deprem-en-buyuk">Yükleniyor</strong>
+        </div>
+
+        <div>
+            <span>Son Deprem</span>
+            <strong id="deprem-son-konum">Yükleniyor</strong>
+        </div>
+
+    </div>
+
+    <p id="deprem-yukleniyor">
+        🌍 Deprem verileri alınıyor...
+    </p>
+
+    <!-- CANLI DEPREM HARİTASI -->
+    <div id="deprem-haritasi"></div>
+
+    <!-- DEPREM LİSTESİ -->
+    <div id="deprem-listesi"></div>
+
+    <p id="deprem-guncelleme"></p>
+
+</section>
+
+<!-- DEPREM SAYFASI -->
+<section id="sayfa-deprem" class="uygulama-sayfasi" hidden>
+
+    <div class="deprem-ust">
+        <div>
+            <h2>🌋 Canlı Deprem Takibi</h2>
+            <p>Dünyada meydana gelen son depremler</p>
+        </div>
+
+        <span class="canli-durum">
+            <span class="canli-nokta"></span>
+            CANLI
+        </span>
+    </div>
+
+    <!-- DEPREM İSTATİSTİKLERİ -->
+    <div class="deprem-bilgi">
+
+        <div>
+            <span>Son 24 Saat</span>
+            <strong id="deprem-sayisi">Yükleniyor</strong>
+        </div>
+
+        <div>
+            <span>En Büyük Deprem</span>
+            <strong id="deprem-en-buyuk">Yükleniyor</strong>
+        </div>
+
+        <div>
+            <span>Son Deprem</span>
+            <strong id="deprem-son-konum">Yükleniyor</strong>
+        </div>
+
+    </div>
+
+    <p id="deprem-yukleniyor">
+        🌍 Deprem verileri alınıyor...
+    </p>
+
+    <!-- DEPREM LİSTESİ -->
+    <div id="deprem-listesi"></div>
+
+    <p id="deprem-guncelleme"></p>
+
+</section>
+
+
+
+<!-- ULAŞIM SAYFASI -->
+<section id="sayfa-ulasim" class="uygulama-sayfasi" hidden>
+
+    <div class="deprem-ust">
+        <div>
+            <h2>✈️ Canlı Uçuş Takibi</h2>
+            <p>Dünyadaki uçakların anlık konumları</p>
+        </div>
+
+        <span class="canli-durum">
+            <span class="canli-nokta"></span>
+            CANLI
+        </span>
+    </div>
+
+    <!-- UÇUŞ İSTATİSTİKLERİ -->
+    <div class="deprem-bilgi">
+
+        <div>
+            <span>Takip Edilen Uçak</span>
+            <strong id="ucak-sayisi">Yükleniyor</strong>
+        </div>
+
+        <div>
+            <span>Kaynak</span>
+            <strong>OpenSky</strong>
+        </div>
+
+        <div>
+            <span>Veri Durumu</span>
+            <strong id="ucus-durumu">Bağlanıyor</strong>
+        </div>
+
+    </div>
+
+    <p id="ucus-yukleniyor">
+        🌍 Uçuş verileri alınıyor...
+    </p>
+
+    <!-- CANLI UÇUŞ HARİTASI -->
+    <div id="ucus-haritasi"></div>
+
+    <!-- UÇAK LİSTESİ -->
+    <div id="ucak-listesi"></div>
+
+    <p id="ucus-guncelleme"></p>
+
+</section>
+
+        <!-- HABERLER SAYFASI -->
+<section id="sayfa-haberler" class="uygulama-sayfasi" hidden>
+
+    <div class="deprem-ust">
+        <div>
+            <h2>📰 Dünya Haberleri</h2>
+            <p>Türkiye'den ve dünyadan güncel gelişmeler</p>
+        </div>
+
+        <span class="canli-durum">
+            <span class="canli-nokta"></span>
+            CANLI
+        </span>
+    </div>
+
+    <div id="haber-listesi">
+        <p>🌍 Haberler yükleniyor...</p>
+    </div>
+
+    <!-- HABER DETAY EKRANI -->
+<div id="haber-detay" hidden>
+
+    <button id="haber-geri" class="haber-geri-buton">
+        ← Haberlere Geri Dön
+    </button>
+
+    <div class="haber-detay-kart">
+
+        <span id="haber-detay-kaynak"></span>
+
+        <h2 id="haber-detay-baslik"></h2>
+
+        <p id="haber-detay-tarih"></p>
+
+        <div id="haber-detay-aciklama"></div>
+
+        <a id="haber-orijinal-link"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer">
+            Haberin orijinal kaynağını aç →
+        </a>
+
+    </div>
+
+</div>
+
+</section>
+
+        <!-- HAVA DURUMU SAYFASI -->
+<section id="sayfa-hava" class="uygulama-sayfasi" hidden>
+
+    <div class="deprem-ust">
+        <div>
+            <h2>🌤️ Hava Durumu</h2>
+            <p>Dünyanın dört bir yanında hava nasıl?</p>
+        </div>
+
+        <span class="canli-durum">
+            <span class="canli-nokta"></span>
+            CANLI
+        </span>
+    </div>
+
+    <div class="hava-arama">
+        <input
+            type="text"
+            id="sehir-arama"
+            placeholder="Şehir adı yazın (Bursa, İstanbul, Londra...)"
+        >
+
+        <button id="hava-ara-buton">
+            Ara
+        </button>
+
+        <button id="konum-buton">
+            📍 Konumum
+        </button>
+    </div>
+
+    <div id="hava-sonuc">
+        <p>🌍 Bir şehir arayarak hava durumunu öğrenebilirsiniz.</p>
+    </div>
+
+    <!-- YAĞIŞ RADARI -->
+<div class="hava-radar-bolumu">
+
+    <h3>🌧️ Canlı Yağış Radarı</h3>
+    <p>Yağışların harita üzerindeki hareketini takip et.</p>
+
+    <div class="radar-katman-menusu">
+        <button class="radar-katman aktif" data-tur="rain">
+            <span>🌧️</span>
+            <small>Yağış</small>
+        </button>
+    
+        <button class="radar-katman" data-tur="snow">
+            <span>❄️</span>
+            <small>Kar</small>
+        </button>
+    
+        <button class="radar-katman" data-tur="temperature">
+            <span>🌡️</span>
+            <small>Sıcaklık</small>
+        </button>
+    
+        <button class="radar-katman" data-tur="wind">
+            <span>💨</span>
+            <small>Rüzgâr</small>
+        </button>
+    
+        <button class="radar-katman" data-tur="cloud">
+            <span>☁️</span>
+            <small>Bulut</small>
+        </button>
+    
+        <button class="radar-katman" data-tur="pressure">
+            <span>🌍</span>
+            <small>Basınç</small>
+        </button>
+    </div>
+
+    <div class="radar-bilgi-paneli">
+        <div class="radar-bilgi-kart">
+            <span>🌧️</span>
+            <small>Harita modu</small>
+            <strong id="radar-modu">Yağış</strong>
+        </div>
+    
+        <div class="radar-bilgi-kart">
+            <span>🌍</span>
+            <small>Merkez</small>
+            <strong id="radar-merkez">Bursa</strong>
+        </div>
+    
+        <div class="radar-bilgi-kart">
+            <span>🛰️</span>
+            <small>Veri kaynağı</small>
+            <strong>Canlı harita</strong>
+        </div>
+    </div>
+
+    <div id="hava-radar-haritasi"></div>
+
+    <div id="radar-lejant">
+        <strong id="radar-lejant-baslik">🌧️ Yağış yoğunluğu</strong>
+        <div class="radar-renk-cubugu"></div>
+        <div class="radar-lejant-etiketler">
+            <span>Az</span>
+            <span>Orta</span>
+            <span>Yüksek</span>
+        </div>
+    </div>
+
+    <small>
+        Weather data by
+        <a href="https://www.rainviewer.com/" target="_blank">
+            RainViewer
+        </a>
+    </small>
+
+</div>
+
+</section>
+
+
+<!-- EKONOMİ SAYFASI -->
+<section id="sayfa-ekonomi" class="uygulama-sayfasi" hidden>
+
+    <div class="deprem-ust">
+        <div>
+            <h2>📈 Dünya Ekonomisi</h2>
+            <p>Döviz, altın ve Bitcoin piyasaları</p>
+        </div>
+        <span class="canli-durum">
+            <span class="canli-nokta"></span>
+            CANLI
+        </span>
+    </div>
+
+    <div id="ekonomi-verileri">
+
+        <!-- DÜNYA PARA ÇEVİRİCİ -->
+
+        <div class="ekonomi-kart para-cevirici-kart">
+            <h3>💱 Dünya Para Çevirici</h3>
+            <p>Dünya para birimleri arasında anında dönüşüm yap</p>
+        
+            <label for="para-miktari">Çevrilecek miktar</label>
+            <input
+                type="number"
+                id="para-miktari"
+                value="1000"
+                min="0"
+                step="any"
+                placeholder="Miktar girin"
+            >
+        
+            <div class="para-secim-alani">
+        
+                <div class="para-secim">
+                    <label for="kaynak-para">Gönderen</label>
+                    <select id="kaynak-para"></select>
+                </div>
+        
+                <div class="para-secim">
+                    <label for="hedef-para">Alınacak</label>
+                    <select id="hedef-para"></select>
+                </div>
+        
+            </div>
+        
+            <button type="button" id="para-degistir">
+                ⇄ Para Birimlerini Değiştir
+            </button>
+        
+            <div id="para-sonuc">
+                <small>Hesaplanan tutar</small>
+                <strong>Kur verileri bekleniyor...</strong>
+            </div>
+        
+            <small id="kur-guncelleme"></small>
+        </div>
+        
+
+        <!-- DÖVİZ PİYASASI -->
+        <div class="ekonomi-kart doviz-kart">
+            <h3>💵 Döviz Piyasası</h3>
+            <div id="doviz-verileri">
+                Döviz verileri yükleniyor...
+            </div>
+        </div>
+
+        <!-- ALTIN PİYASASI -->
+        <div class="ekonomi-kart altin-kart">
+            <h3>🪙 Altın Piyasası</h3>
+            <div id="altin-verileri">
+                Altın verileri yükleniyor...
+            </div>
+        </div>
+
+        <!-- BITCOIN -->
+        <div class="ekonomi-kart bitcoin-kart">
+            <h3>₿ Bitcoin</h3>
+            <div id="bitcoin-verileri">
+                Bitcoin verileri yükleniyor...
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    </main>
+
+    <!-- ALT MENÜ -->
+    <nav class="alt-menu">
+
+        <button class="aktif" id="dunya-buton">
+            🌍<span>Dünya</span>
+        </button>
+
+        <button id="deprem-buton">
+            🌋<span>Deprem</span>
+        </button>
+
+        <button id="ulasim-buton">
+            ✈️<span>Ulaşım</span>
+        </button>
+
+        <button id="haberler-buton">
+            📰<span>Haberler</span>
+        </button>
+
+        <button id="hava-buton">
+            🌤️<span>Hava</span>
+        </button>
+
+        <button id="ekonomi-buton">
+            📈
+            <span>Ekonomi</span>
+        </button>
+
+    </nav>
+
+
+<!-- PİYASA GRAFİK PENCERESİ -->
+<div id="grafik-modal" class="grafik-modal">
+    <div class="grafik-pencere">
+        <button id="grafik-kapat" class="grafik-kapat">✕</button>
+
+        <div class="grafik-ust">
+            <h2 id="grafik-baslik">Piyasa Grafiği</h2>
+            <p id="grafik-aciklama">Geçmiş fiyat hareketleri</p>
+        </div>
+
+        <div class="grafik-araliklar">
+            <button data-range="1m">1A</button>
+            <button data-range="3m">3A</button>
+            <button data-range="6m">6A</button>
+            <button data-range="1y" class="aktif">1Y</button>
+            <button data-range="5y">5Y</button>
+            <button data-range="10y">10Y</button>
+            <button data-range="25y">25Y</button>
+            <button data-range="max">Tümü</button>
+        </div>
+
+
+        <div class="grafik-tarih-paneli">
+            <div class="grafik-tarih-baslik" id="grafik-tarih-toggle">
+                <div>
+                    <span class="grafik-tarih-ikon">◷</span>
+                    <strong>Özel Tarih Aralığı</strong>
+                    <small>İstediğin dönemi kendin belirle</small>
+                </div>
+        
+                <span id="grafik-tarih-ok">⌄</span>
+            </div>
+        
+
+            <div class="grafik-tarih-secimi" id="grafik-tarih-icerik">
+
+                <div class="ozel-takvim">
+            
+                    <div class="takvim-ust">
+                        <button type="button" id="takvim-onceki">‹</button>
+                    
+                        <div class="takvim-seciciler">
+                            <select id="takvim-ay-sec"></select>
+                            <select id="takvim-yil-sec"></select>
+                        </div>
+                    
+                        <button type="button" id="takvim-sonraki">›</button>
+                    </div>
+            
+                    <div class="takvim-gunler">
+                        <span>Pzt</span>
+                        <span>Sal</span>
+                        <span>Çar</span>
+                        <span>Per</span>
+                        <span>Cum</span>
+                        <span>Cmt</span>
+                        <span>Paz</span>
+                    </div>
+            
+                    <div class="takvim-tarihler" id="takvim-tarihler">
+                    </div>
+            
+                    <div class="takvim-secim-ozeti">
+                        <div>
+                            <small>BAŞLANGIÇ</small>
+                            <strong id="takvim-baslangic-yazi">Seçilmedi</strong>
+                        </div>
+            
+                        <div>
+                            <small>BİTİŞ</small>
+                            <strong id="takvim-bitis-yazi">Seçilmedi</strong>
+                        </div>
+                    </div>
+            
+                    <button type="button" id="grafik-tarih-uygula">
+                        TARİHİ UYGULA
+                    </button>
+            
+                </div>
+            
+                <input type="hidden" id="grafik-baslangic">
+                <input type="hidden" id="grafik-bitis">
+            
+            </div>
+            
+        </div>
+        
+
+        <div class="grafik-alani">
+            <canvas id="piyasa-grafik"></canvas>
+        </div>
+
+        <div id="grafik-istatistikleri" class="grafik-istatistikleri"></div>
+    </div>
+</div>
+
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="motor.js"></script>
+
+</body>
+</html>
