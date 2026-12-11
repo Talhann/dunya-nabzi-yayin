@@ -2559,11 +2559,87 @@ altinPiyasasiniGetir();
 
 setInterval(altinPiyasasiniGetir, 30000);
 
+bitcoinVerileriniGetir();
+
+setInterval(bitcoinVerileriniGetir, 60000);
+
 
 
 
 
 console.log("Dünya Nabzı başlatıldı.");
+
+
+
+
+// ======================================
+// BITCOIN PİYASASI
+// ======================================
+
+async function bitcoinVerileriniGetir() {
+    const alan = document.getElementById("bitcoin-verileri");
+    if (!alan) return;
+
+    try {
+        const cevap = await fetch(`${API_BASE_URL}/api/bitcoin`);
+
+        if (!cevap.ok) {
+            throw new Error("Bitcoin verisi alınamadı.");
+        }
+
+        const veri = await cevap.json();
+
+        const btcTry = veri.try;
+        const btcUsd = veri.usd;
+
+        if (!btcTry || !btcUsd) {
+            throw new Error("Bitcoin fiyat bilgisi eksik.");
+        }
+
+        const tlFormat = fiyat => Number(fiyat).toLocaleString("tr-TR", {
+            style: "currency",
+            currency: "TRY",
+            maximumFractionDigits: 0
+        });
+
+        const usdFormat = fiyat => Number(fiyat).toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD",
+            maximumFractionDigits: 2
+        });
+
+        const degisim = Number(btcTry.price_change_percentage_24h) || 0;
+        const renk = degisim >= 0 ? "#35d07f" : "#ff5b5b";
+
+        alan.innerHTML = `
+            <div>
+                <small>Bitcoin / TL</small>
+                <h2>${tlFormat(btcTry.current_price)}</h2>
+            </div>
+
+            <div>
+                <small>Bitcoin / USD</small>
+                <h3>${usdFormat(btcUsd.current_price)}</h3>
+            </div>
+
+            <p style="color:${renk}">
+                24 saatlik değişim:
+                ${degisim >= 0 ? "+" : ""}${degisim.toFixed(2)}%
+            </p>
+
+            <small>
+                Son güncelleme:
+                ${veri.guncelleme
+                    ? new Date(veri.guncelleme).toLocaleTimeString("tr-TR")
+                    : new Date().toLocaleTimeString("tr-TR")}
+            </small>
+        `;
+
+    } catch (hata) {
+        console.error("Bitcoin verisi hatası:", hata);
+        alan.textContent = "Bitcoin verileri şu anda alınamıyor.";
+    }
+}
 
 
 
