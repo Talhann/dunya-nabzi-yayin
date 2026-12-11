@@ -5,7 +5,7 @@ const API_BASE_URL = "https://dunya-nabzi-server.onrender.com";
 // ======================================
 
 // 1. CESIUM ERİŞİM ANAHTARI
-Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6ImZ5UUpWWlZSQy01YUdRQXAiLCJqdGkiOiJjYzI3ZWMyMC1jNDAyLTRjZGEtOGQyMy1jMDllZjcxODQyY2IiLCJpZCI6NTU4MzA0LCJzdWIiOiJUYWxoYW4iLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiRHVueWEgTmFiemkiLCJpYXQiOjE3OTcwMDM5NzIsImV4cCI6MTgyNzM0MTk3M30.q4orvAV51Ue5-7Qu9V5FV_ba6nDK8T8J2b_ZnB81Bg8";
+Cesium.Ion.defaultAccessToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IlpHTkk1VXRGX3BtRTFNMTMiLCJqdGkiOiJkYWYyMDM0OS02NzJiLTRmODEtOWIyZi1iODQ3MzQwZDgwMzAiLCJpZCI6NTU4MzA0LCJzdWIiOiJUYWxoYW4iLCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoiRHVueWEgTmFiemkgWWVuaSIsImlhdCI6MTc5NzAwNTYyM30.Pbvc02KVC5BGbzllod9cmzGiF5YwmujEtyGWMpJETxE";
 
 // 2. 3D DÜNYA
 const viewer = new Cesium.Viewer("dunya-kuresi", {
